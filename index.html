@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>სიგრძის საზომი ერთეულები — მათემატიკა (III კლასი)</title>
+  <meta name="description" content="ინტერაქტიული გაკვეთილი მესამე კლასელებისთვის: მილიმეტრი (მმ), სანტიმეტრი (სმ), დეციმეტრი (დმ), მეტრი (მ)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative floating background shapes -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <!-- Confetti canvas for celebrations -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="4" y="14" width="40" height="20" rx="5" fill="#FFD166" stroke="#2D3142" stroke-width="3"/>
+            <path d="M12 14v8M18 14v5M24 14v8M30 14v5M36 14v8" stroke="#2D3142" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="15" cy="28" r="2" fill="#2D3142"/>
+            <circle cx="33" cy="28" r="2" fill="#2D3142"/>
+            <path d="M20 29c2.5 2.5 5.5 2.5 8 0" stroke="#2D3142" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="grade-pill">III კლასი • მათემატიკა</span>
+          <h1 class="site-title">სიგრძის საზომი ერთეულები</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="star-counter" title="მოპოვებული ვარსკვლავები" aria-live="polite">
+          <span class="star-emoji">⭐</span>
+          <span id="total-stars">0</span>
+        </div>
+        <button id="sound-toggle" class="icon-btn" type="button" title="ხმის ჩართვა/გამორთვა" aria-pressed="true">
+          🔊
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="main-nav" aria-label="გაკვეთილის სექციები">
+      <div class="container nav-inner">
+        <button class="nav-tab active" data-tab="learn" type="button">
+          <span class="tab-num">1</span>
+          <span class="tab-label">გაიცანი</span>
+        </button>
+        <button class="nav-tab" data-tab="ruler" type="button">
+          <span class="tab-num">2</span>
+          <span class="tab-label">სახაზავი</span>
+        </button>
+        <button class="nav-tab" data-tab="convert" type="button">
+          <span class="tab-num">3</span>
+          <span class="tab-label">გადაყვანა</span>
+        </button>
+        <button class="nav-tab" data-tab="games" type="button">
+          <span class="tab-num">4</span>
+          <span class="tab-label">თამაშები</span>
+        </button>
+        <button class="nav-tab" data-tab="quiz" type="button">
+          <span class="tab-num">5</span>
+          <span class="tab-label">ვიქტორინა</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero banner (compact & cheerful) -->
+    <section class="hero-card" aria-label="მისალმება">
+      <div class="hero-text">
+        <p class="hero-greeting">გამარჯობა, პატარა მათემატიკოსო! 👋</p>
+        <p class="hero-desc">
+          დღეს ვისწავლით, როგორ გავზომოთ საგნები ზუსტად და რა განსხვავებაა
+          <strong>მილიმეტრს</strong>, <strong>სანტიმეტრს</strong>, <strong>დეციმეტრს</strong> და <strong>მეტრს</strong> შორის!
+        </p>
+        <div class="unit-badges">
+          <span class="u-badge badge-mm">მმ — მილიმეტრი</span>
+          <span class="u-badge badge-cm">სმ — სანტიმეტრი</span>
+          <span class="u-badge badge-dm">დმ — დეციმეტრი</span>
+          <span class="u-badge badge-m">მ — მეტრი</span>
+        </div>
+      </div>
+      <div class="hero-mascot" aria-hidden="true">
+        <svg viewBox="0 0 180 150" fill="none">
+          <!-- Friendly owl holding a ruler -->
+          <ellipse cx="90" cy="136" rx="56" ry="10" fill="#2D3142" opacity="0.1"/>
+          <!-- Body -->
+          <ellipse cx="86" cy="88" rx="44" ry="48" fill="#5E60CE" stroke="#2D3142" stroke-width="3.5"/>
+          <ellipse cx="86" cy="96" rx="28" ry="32" fill="#FFFBF2"/>
+          <!-- Belly feathers -->
+          <path d="M74 96q6 6 12 0q6 6 12 0" stroke="#A5B4FC" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M70 109q8 6 16 0q8 6 16 0" stroke="#A5B4FC" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <!-- Ears -->
+          <path d="M52 54L46 30L70 46Z" fill="#5E60CE" stroke="#2D3142" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M120 54L126 30L102 46Z" fill="#5E60CE" stroke="#2D3142" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- Eyes -->
+          <circle cx="70" cy="68" r="15" fill="#FFF" stroke="#2D3142" stroke-width="3"/>
+          <circle cx="102" cy="68" r="15" fill="#FFF" stroke="#2D3142" stroke-width="3"/>
+          <circle cx="73" cy="69" r="6" fill="#2D3142"/>
+          <circle cx="99" cy="69" r="6" fill="#2D3142"/>
+          <circle cx="75" cy="66" r="2.2" fill="#FFF"/>
+          <circle cx="101" cy="66" r="2.2" fill="#FFF"/>
+          <!-- Beak -->
+          <path d="M86 74L79 84L93 84Z" fill="#FF9F1C" stroke="#2D3142" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Feet -->
+          <path d="M68 134v6M74 134v6M98 134v6M104 134v6" stroke="#FF9F1C" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Wing holding ruler -->
+          <ellipse cx="44" cy="92" rx="14" ry="26" transform="rotate(14 44 92)" fill="#4EA8DE" stroke="#2D3142" stroke-width="3"/>
+          <g transform="rotate(-18 132 86)">
+            <rect x="118" y="34" width="26" height="96" rx="5" fill="#FFD166" stroke="#2D3142" stroke-width="3"/>
+            <path d="M118 48h10M118 60h6M118 72h10M118 84h6M118 96h10M118 108h6M118 120h10" stroke="#2D3142" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <ellipse cx="122" cy="96" rx="13" ry="22" transform="rotate(-24 122 96)" fill="#4EA8DE" stroke="#2D3142" stroke-width="3"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         TAB 1: გაიცანი ერთეულები (Meet the Units)
+         =================================================== -->
+    <section id="tab-learn" class="tab-panel active" role="region" aria-label="გაიცანი ერთეულები">
+      <div class="section-head">
+        <h2>1. გაიცანი ოთხივე მეგობარი ერთეული</h2>
+        <p>დააკლიკე თითოეულ ბარათს, რომ გაიგო მეტი მაგალითი და შეადარო ზომები!</p>
+      </div>
+
+      <div class="unit-grid">
+        <!-- mm -->
+        <button class="unit-card card-mm selected" data-unit="mm" type="button">
+          <div class="unit-top">
+            <span class="unit-abbr">მმ</span>
+            <span class="unit-size-tag">ყველაზე პატარა</span>
+          </div>
+          <h3>მილიმეტრი</h3>
+          <div class="unit-visual" aria-hidden="true">
+            <svg viewBox="0 0 120 64">
+              <line x1="20" y1="48" x2="100" y2="48" stroke="#2D3142" stroke-width="3" stroke-linecap="round"/>
+              <path d="M30 48v-10M38 48v-6M46 48v-6M54 48v-6M62 48v-6M70 48v-10M78 48v-6M86 48v-6M94 48v-6" stroke="#2D3142" stroke-width="2"/>
+              <rect x="30" y="22" width="8" height="12" rx="2" fill="#FF6B6B" stroke="#2D3142" stroke-width="2"/>
+              <text x="60" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#D63353">1 მმ — პაწაწინა!</text>
+            </svg>
+          </div>
+          <p class="unit-example">როგორც <strong>მონეტის სისქე</strong> ან ფანქრის წვერი</p>
+        </button>
+
+        <!-- cm -->
+        <button class="unit-card card-cm" data-unit="cm" type="button">
+          <div class="unit-top">
+            <span class="unit-abbr">სმ</span>
+            <span class="unit-size-tag">პატარა</span>
+          </div>
+          <h3>სანტიმეტრი</h3>
+          <div class="unit-visual" aria-hidden="true">
+            <svg viewBox="0 0 120 64">
+              <!-- Cute ladybug ~1cm -->
+              <ellipse cx="60" cy="36" rx="18" ry="15" fill="#FF6B6B" stroke="#2D3142" stroke-width="2.5"/>
+              <line x1="60" y1="21" x2="60" y2="51" stroke="#2D3142" stroke-width="2.5"/>
+              <circle cx="44" cy="36" r="7" fill="#2D3142"/>
+              <circle cx="54" cy="31" r="2.8" fill="#2D3142"/>
+              <circle cx="67" cy="30" r="2.8" fill="#2D3142"/>
+              <circle cx="69" cy="41" r="2.8" fill="#2D3142"/>
+              <circle cx="53" cy="42" r="2.5" fill="#2D3142"/>
+              <path d="M40 31l-6-4M40 41l-6 4" stroke="#2D3142" stroke-width="2" stroke-linecap="round"/>
+              <line x1="42" y1="57" x2="78" y2="57" stroke="#06A77D" stroke-width="3" stroke-linecap="round"/>
+              <path d="M42 53v8M78 53v8" stroke="#06A77D" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <p class="unit-example">როგორც <strong>ნეკა თითის სიგანე</strong> ან ჭიამაია</p>
+        </button>
+
+        <!-- dm -->
+        <button class="unit-card card-dm" data-unit="dm" type="button">
+          <div class="unit-top">
+            <span class="unit-abbr">დმ</span>
+            <span class="unit-size-tag">საშუალო</span>
+          </div>
+          <h3>დეციმეტრი</h3>
+          <div class="unit-visual" aria-hidden="true">
+            <svg viewBox="0 0 120 64">
+              <!-- Pencil ~1dm -->
+              <rect x="18" y="25" width="70" height="16" rx="2" fill="#FFD166" stroke="#2D3142" stroke-width="2.5"/>
+              <rect x="12" y="25" width="10" height="16" rx="3" fill="#FF8FAB" stroke="#2D3142" stroke-width="2.5"/>
+              <polygon points="88,25 108,33 88,41" fill="#FDE4CF" stroke="#2D3142" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="101,30.2 108,33 101,35.8" fill="#2D3142"/>
+              <line x1="12" y1="52" x2="108" y2="52" stroke="#F77F00" stroke-width="3" stroke-linecap="round"/>
+              <path d="M12 48v8M108 48v8" stroke="#F77F00" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <p class="unit-example"><strong>10 სმ</strong> — ხელისგულის ან პატარა ფანქრის სიგრძე</p>
+        </button>
+
+        <!-- m -->
+        <button class="unit-card card-m" data-unit="m" type="button">
+          <div class="unit-top">
+            <span class="unit-abbr">მ</span>
+            <span class="unit-size-tag">დიდი</span>
+          </div>
+          <h3>მეტრი</h3>
+          <div class="unit-visual" aria-hidden="true">
+            <svg viewBox="0 0 120 64">
+              <!-- Classroom door width ~1m -->
+              <rect x="38" y="8" width="44" height="48" rx="4" fill="#A8DADC" stroke="#2D3142" stroke-width="2.5"/>
+              <rect x="44" y="14" width="32" height="18" rx="2" fill="#FFFBF2" stroke="#2D3142" stroke-width="2"/>
+              <circle cx="72" cy="40" r="3" fill="#2D3142"/>
+              <line x1="38" y1="60" x2="82" y2="60" stroke="#4361EE" stroke-width="3" stroke-linecap="round"/>
+              <path d="M38 56v6M82 56v6" stroke="#4361EE" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <p class="unit-example"><strong>100 სმ</strong> — კარის სიგანე ან დიდი ნაბიჯი</p>
+        </button>
+      </div>
+
+      <!-- Detail Panel for Selected Unit -->
+      <div id="unit-detail" class="detail-box" aria-live="polite"></div>
+
+      <!-- Visual Staircase / Remember Card -->
+      <div class="staircase-card">
+        <div class="staircase-header">
+          <h3>🧠 დაიმახსოვრე! ჯადოსნური კიბე</h3>
+          <p>ყოველი მომდევნო საფეხური <strong>10-ჯერ</strong> მეტია წინაზე!</p>
+        </div>
+
+        <div class="staircase-visual">
+          <div class="step step-mm">
+            <span class="step-abbr">მმ</span>
+            <span class="step-name">მილიმეტრი</span>
+            <span class="step-val">1 მმ</span>
+          </div>
+          <div class="step-arrow">
+            <span class="arrow-top">× 10</span>
+            <span class="arrow-line">⇄</span>
+            <span class="arrow-bot">÷ 10</span>
+          </div>
+          <div class="step step-cm">
+            <span class="step-abbr">სმ</span>
+            <span class="step-name">სანტიმეტრი</span>
+            <span class="step-val">1 სმ = 10 მმ</span>
+          </div>
+          <div class="step-arrow">
+            <span class="arrow-top">× 10</span>
+            <span class="arrow-line">⇄</span>
+            <span class="arrow-bot">÷ 10</span>
+          </div>
+          <div class="step step-dm">
+            <span class="step-abbr">დმ</span>
+            <span class="step-name">დეციმეტრი</span>
+            <span class="step-val">1 დმ = 10 სმ</span>
+          </div>
+          <div class="step-arrow">
+            <span class="arrow-top">× 10</span>
+            <span class="arrow-line">⇄</span>
+            <span class="arrow-bot">÷ 10</span>
+          </div>
+          <div class="step step-m">
+            <span class="step-abbr">მ</span>
+            <span class="step-name">მეტრი</span>
+            <span class="step-val">1 მ = 10 დმ</span>
+          </div>
+        </div>
+
+        <div class="golden-rules">
+          <div class="rule-pill"><strong>1 სმ</strong> = 10 მმ</div>
+          <div class="rule-pill"><strong>1 დმ</strong> = 10 სმ = 100 მმ</div>
+          <div class="rule-pill"><strong>1 მ</strong> = 10 დმ = 100 სმ = 1000 მმ</div>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <span></span>
+        <button class="btn btn-primary next-tab-btn" data-go="ruler" type="button">
+          შემდეგი: ჯადოსნური სახაზავი →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         TAB 2: ჯადოსნური სახაზავი (Interactive Ruler)
+         =================================================== -->
+    <section id="tab-ruler" class="tab-panel" role="region" aria-label="ინტერაქტიული სახაზავი">
+      <div class="section-head">
+        <h2>2. ჯადოსნური სახაზავი</h2>
+        <p>ამოძრავე სლაიდერი ან აირჩიე საგანი და ნახე მისი სიგრძე <strong>მმ</strong>-ში, <strong>სმ</strong>-ში და <strong>დმ</strong>-ში!</p>
+      </div>
+
+      <div class="lab-card">
+        <div class="preset-bar">
+          <span class="preset-label">გაზომე საგანი:</span>
+          <button class="chip-btn active" data-len="10" data-item="🐞 ჭიამაია" type="button">🐞 ჭიამაია</button>
+          <button class="chip-btn" data-len="40" data-item="🧽 საშლელი" type="button">🧽 საშლელი</button>
+          <button class="chip-btn" data-len="65" data-item="🔑 გასაღები" type="button">🔑 გასაღები</button>
+          <button class="chip-btn" data-len="100" data-item="✏️ ფანქარი (1 დმ!)" type="button">✏️ ფანქარი</button>
+          <button class="chip-btn" data-len="135" data-item="🖌️ ფუნჯი" type="button">🖌️ ფუნჯი</button>
+        </div>
+
+        <!-- Visual Measurement Stage -->
+        <div class="ruler-stage">
+          <div class="measured-item-row">
+            <span id="ruler-item-label" class="item-label">🐞 ჭიამაია</span>
+          </div>
+
+          <div class="ruler-scroll">
+            <div class="ruler-canvas-wrap">
+              <!-- Highlighted length bar -->
+              <div class="measure-bar-track">
+                <div id="measure-bar" class="measure-bar" style="width: 6.67%;">
+                  <span id="measure-bar-text" class="measure-bar-text">1 სმ</span>
+                </div>
+              </div>
+              <!-- SVG Ruler built dynamically by JS (0..15 cm = 0..150 mm) -->
+              <svg id="interactive-ruler-svg" viewBox="0 0 940 120" class="ruler-svg" role="img" aria-label="სახაზავი 0-დან 15 სანტიმეტრამდე"></svg>
+            </div>
+          </div>
+
+          <div class="slider-wrap">
+            <label for="ruler-slider" class="slider-label">გაზარდე ან შეამცირე სიგრძე:</label>
+            <input id="ruler-slider" type="range" min="1" max="150" value="10" class="big-slider" />
+            <div class="slider-steps">
+              <button class="mini-btn" id="ruler-minus" type="button">−1 მმ</button>
+              <button class="mini-btn" id="ruler-minus-cm" type="button">−1 სმ</button>
+              <button class="mini-btn" id="ruler-plus-cm" type="button">+1 სმ</button>
+              <button class="mini-btn" id="ruler-plus" type="button">+1 მმ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Readouts -->
+        <div class="readout-grid">
+          <div class="readout-box ro-mm">
+            <span class="ro-label">მილიმეტრებში</span>
+            <strong id="ro-mm-val">10 მმ</strong>
+          </div>
+          <div class="readout-box ro-cm">
+            <span class="ro-label">სანტიმეტრებში</span>
+            <strong id="ro-cm-val">1 სმ</strong>
+          </div>
+          <div class="readout-box ro-dm">
+            <span class="ro-label">დეციმეტრი და სანტიმეტრი</span>
+            <strong id="ro-dm-val">0 დმ 1 სმ</strong>
+          </div>
+        </div>
+
+        <div class="tip-banner">
+          <span class="tip-icon">💡</span>
+          <p id="ruler-tip">
+            ნახე: <strong>0</strong>-დან <strong>1</strong>-მდე ზუსტად <strong>10 პატარა ხაზია</strong>! ეს ნიშნავს, რომ <strong>1 სმ = 10 მმ</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <button class="btn btn-secondary next-tab-btn" data-go="learn" type="button">
+          ← უკან: გაიცანი
+        </button>
+        <button class="btn btn-primary next-tab-btn" data-go="convert" type="button">
+          შემდეგი: გადაყვანა →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         TAB 3: გადაყვანის ლაბორატორია (Converter)
+         =================================================== -->
+    <section id="tab-convert" class="tab-panel" role="region" aria-label="ერთეულების გადაყვანა">
+      <div class="section-head">
+        <h2>3. ერთეულების გადაყვანის ლაბორატორია</h2>
+        <p>აირჩიე რიცხვი და ერთეული — ლაბორატორია აჩვენებს, რამდენია ის სხვა ერთეულებში და <strong>რატომ!</strong></p>
+      </div>
+
+      <div class="lab-card converter-card">
+        <div class="conv-inputs">
+          <div class="conv-field">
+            <label for="conv-number">ჩაწერე რიცხვი:</label>
+            <div class="num-stepper">
+              <button id="conv-dec" class="step-btn" type="button" aria-label="შემცირება">−</button>
+              <input id="conv-number" type="number" min="1" max="5000" value="3" />
+              <button id="conv-inc" class="step-btn" type="button" aria-label="გაზრდა">+</button>
+            </div>
+          </div>
+
+          <div class="conv-field">
+            <label>აირჩიე ერთეული:</label>
+            <div class="unit-toggle-group" role="radiogroup" aria-label="საწყისი ერთეული">
+              <button class="ut-btn" data-cu="mm" type="button">მმ</button>
+              <button class="ut-btn" data-cu="cm" type="button">სმ</button>
+              <button class="ut-btn active" data-cu="dm" type="button">დმ</button>
+              <button class="ut-btn" data-cu="m" type="button">მ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-examples">
+          <span>სცადე მაგალითები:</span>
+          <button class="chip-btn conv-preset" data-val="5" data-u="cm" type="button">5 სმ</button>
+          <button class="chip-btn conv-preset" data-val="4" data-u="dm" type="button">4 დმ</button>
+          <button class="chip-btn conv-preset" data-val="2" data-u="m" type="button">2 მ</button>
+          <button class="chip-btn conv-preset" data-val="250" data-u="cm" type="button">250 სმ</button>
+          <button class="chip-btn conv-preset" data-val="80" data-u="mm" type="button">80 მმ</button>
+        </div>
+
+        <div class="conv-results">
+          <div class="conv-res-card res-mm">
+            <span class="cr-unit">მილიმეტრი (მმ)</span>
+            <strong id="res-mm">300 მმ</strong>
+            <small id="why-mm"></small>
+          </div>
+          <div class="conv-res-card res-cm">
+            <span class="cr-unit">სანტიმეტრი (სმ)</span>
+            <strong id="res-cm">30 სმ</strong>
+            <small id="why-cm"></small>
+          </div>
+          <div class="conv-res-card res-dm">
+            <span class="cr-unit">დეციმეტრი (დმ)</span>
+            <strong id="res-dm">3 დმ</strong>
+            <small id="why-dm"></small>
+          </div>
+          <div class="conv-res-card res-m">
+            <span class="cr-unit">მეტრი (მ)</span>
+            <strong id="res-m">0.3 მ</strong>
+            <small id="why-m"></small>
+          </div>
+        </div>
+
+        <div class="breakdown-banner" id="conv-breakdown">
+          <strong>🧩 შედგენილი ჩანაწერი:</strong> <span>3 დმ = 30 სმ = 300 მმ</span>
+        </div>
+      </div>
+
+      <!-- Mini Practice Comparison Table -->
+      <div class="cheat-sheet-card">
+        <div class="cheat-head">
+          <h3>📋 სასარგებლო ცხრილი (დასამახსოვრებლად)</h3>
+          <button id="print-btn" class="btn btn-outline-sm" type="button">🖨️ დაბეჭდე</button>
+        </div>
+        <div class="table-wrap">
+          <table class="units-table">
+            <thead>
+              <tr>
+                <th>ერთეული</th>
+                <th>შემოკლება</th>
+                <th>რამდენია სხვა ერთეულებში?</th>
+                <th>სად ვიყენებთ?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>მილიმეტრი</strong></td>
+                <td><span class="u-badge badge-mm">მმ</span></td>
+                <td>ყველაზე პატარა საფეხური</td>
+                <td>მონეტის სისქე, ფანქრის წვერი, ჭიანჭველა</td>
+              </tr>
+              <tr>
+                <td><strong>სანტიმეტრი</strong></td>
+                <td><span class="u-badge badge-cm">სმ</span></td>
+                <td>1 სმ = <strong>10 მმ</strong></td>
+                <td>საშლელი, გასაღები, რვეულის სიგანე</td>
+              </tr>
+              <tr>
+                <td><strong>დეციმეტრი</strong></td>
+                <td><span class="u-badge badge-dm">დმ</span></td>
+                <td>1 დმ = <strong>10 სმ</strong> = <strong>100 მმ</strong></td>
+                <td>ფანქარი, წიგნის სიმაღლე, სახაზავის ნაწილი</td>
+              </tr>
+              <tr>
+                <td><strong>მეტრი</strong></td>
+                <td><span class="u-badge badge-m">მ</span></td>
+                <td>1 მ = <strong>10 დმ</strong> = <strong>100 სმ</strong> = <strong>1000 მმ</strong></td>
+                <td>ოთახის სიგრძე, კარი, ადამიანის სიმაღლე, გზა</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <button class="btn btn-secondary next-tab-btn" data-go="ruler" type="button">
+          ← უკან: სახაზავი
+        </button>
+        <button class="btn btn-primary next-tab-btn" data-go="games" type="button">
+          შემდეგი: თამაშები →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         TAB 4: თამაშები (Mini-Games)
+         =================================================== -->
+    <section id="tab-games" class="tab-panel" role="region" aria-label="სახალისო თამაშები">
+      <div class="section-head">
+        <h2>4. ითამაშე და ივარჯიშე!</h2>
+        <p>თითოეულ სწორ პასუხზე მოიპოვებ <strong>ვარსკვლავს ⭐</strong></p>
+      </div>
+
+      <div class="game-switcher">
+        <button class="game-tab active" data-game="measure" type="button">
+          📏 თამაში 1: გაზომე სახაზავით
+        </button>
+        <button class="game-tab" data-game="choose" type="button">
+          🔍 თამაში 2: აირჩიე სწორი ერთეული
+        </button>
+      </div>
+
+      <!-- Game 1: Measure with the Ruler -->
+      <div id="game-measure" class="lab-card game-panel active">
+        <div class="game-top-bar">
+          <div>
+            <h3>რა სიგრძისაა საგანი?</h3>
+            <p class="game-sub">კარგად დააკვირდი, საიდან იწყება და სად მთავრდება საგანი!</p>
+          </div>
+          <div class="difficulty-toggle">
+            <button class="diff-btn active" data-diff="easy" type="button">მარტივი (0-დან)</button>
+            <button class="diff-btn" data-diff="hard" type="button">ყოჩაღი (სხვა ციფრიდან)</button>
+          </div>
+        </div>
+
+        <div class="game-measure-stage">
+          <div id="gm-item-name" class="gm-item-name"></div>
+          <div class="ruler-scroll">
+            <svg id="game-ruler-svg" viewBox="0 0 800 155" class="ruler-svg" role="img" aria-label="სათამაშო სახაზავი"></svg>
+          </div>
+        </div>
+
+        <div id="gm-options" class="game-options-grid"></div>
+        <div id="gm-feedback" class="feedback-box" aria-live="polite"></div>
+        <div class="game-actions">
+          <button id="gm-next" class="btn btn-primary" type="button" hidden>შემდეგი საგანი →</button>
+        </div>
+      </div>
+
+      <!-- Game 2: Choose the Right Unit -->
+      <div id="game-choose" class="lab-card game-panel">
+        <div class="game-top-bar">
+          <div>
+            <h3>რომელი ერთეულით გავზომოთ?</h3>
+            <p class="game-sub">აირჩიე ყველაზე მოხერხებული ერთეული თითოეული საგნისთვის!</p>
+          </div>
+          <span id="gc-progress" class="round-pill">1 / 8</span>
+        </div>
+
+        <div class="choose-stage">
+          <div id="gc-emoji" class="choose-emoji" aria-hidden="true"></div>
+          <h4 id="gc-prompt" class="choose-prompt"></h4>
+          <p id="gc-hint" class="choose-hint"></p>
+        </div>
+
+        <div class="choose-buttons">
+          <button class="unit-choice-btn badge-mm" data-choice="mm" type="button">
+            <strong>მმ</strong><span>მილიმეტრი</span>
+          </button>
+          <button class="unit-choice-btn badge-cm" data-choice="cm" type="button">
+            <strong>სმ</strong><span>სანტიმეტრი</span>
+          </button>
+          <button class="unit-choice-btn badge-dm" data-choice="dm" type="button">
+            <strong>დმ</strong><span>დეციმეტრი</span>
+          </button>
+          <button class="unit-choice-btn badge-m" data-choice="m" type="button">
+            <strong>მ</strong><span>მეტრი</span>
+          </button>
+        </div>
+
+        <div id="gc-feedback" class="feedback-box" aria-live="polite"></div>
+        <div class="game-actions">
+          <button id="gc-next" class="btn btn-primary" type="button" hidden>შემდეგი →</button>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <button class="btn btn-secondary next-tab-btn" data-go="convert" type="button">
+          ← უკან: გადაყვანა
+        </button>
+        <button class="btn btn-primary next-tab-btn" data-go="quiz" type="button">
+          შემდეგი: ვიქტორინა →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         TAB 5: ვიქტორინა (Quiz)
+         =================================================== -->
+    <section id="tab-quiz" class="tab-panel" role="region" aria-label="ცოდნის შემოწმების ვიქტორინა">
+      <div class="section-head">
+        <h2>5. შეამოწმე შენი ცოდნა!</h2>
+        <p>უპასუხე 10 სახალისო შეკითხვას და მოიგე ოქროს თასი 🏆</p>
+      </div>
+
+      <div class="lab-card quiz-card">
+        <div id="quiz-active">
+          <div class="quiz-top">
+            <span id="quiz-counter" class="round-pill">კითხვა 1 / 10</span>
+            <div class="progress-track" aria-hidden="true">
+              <div id="quiz-progress-bar" class="progress-fill" style="width: 10%;"></div>
+            </div>
+            <span id="quiz-score-pill" class="score-pill">ქულა: 0</span>
+          </div>
+
+          <div id="quiz-category" class="quiz-cat"></div>
+          <h3 id="quiz-question" class="quiz-question"></h3>
+          <div id="quiz-visual" class="quiz-visual"></div>
+          <div id="quiz-options" class="quiz-options"></div>
+          <div id="quiz-feedback" class="feedback-box" aria-live="polite"></div>
+
+          <div class="game-actions">
+            <button id="quiz-next" class="btn btn-primary" type="button" hidden>შემდეგი კითხვა →</button>
+          </div>
+        </div>
+
+        <div id="quiz-result" class="quiz-result" hidden>
+          <div id="result-trophy" class="result-trophy">🏆</div>
+          <h3 id="result-title">ყოჩაღ!</h3>
+          <p id="result-text"></p>
+          <div id="result-stars" class="result-stars"></div>
+          <div class="result-actions">
+            <button id="quiz-restart" class="btn btn-primary" type="button">🔄 თავიდან დაწყება</button>
+            <button class="btn btn-secondary next-tab-btn" data-go="learn" type="button">გაკვეთილის გამეორება</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <button class="btn btn-secondary next-tab-btn" data-go="games" type="button">
+          ← უკან: თამაშები
+        </button>
+        <span></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>სახალისო მათემატიკის გაკვეთილი III კლასელებისთვის • სიგრძის საზომი ერთეულები: <strong>მმ • სმ • დმ • მ</strong></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
